@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مدير العقارات</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f3f5f8;--card:#fff;--tx:#14213d;--mu:#667085;--pr:#1e3a5f;--ac:#c8963e;--ac2:#fbf3e2;--bd:#e4e8ee;--dg:#c0392b;--ok:#1f8a5b;--sh:0 1px 3px rgba(20,33,61,.08),0 8px 24px rgba(20,33,61,.05);--hd:linear-gradient(135deg,#14213d,#1e3a5f)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e1420;--card:#171f2e;--tx:#e8edf5;--mu:#93a0b5;--pr:#7fb0ee;--ac:#e2b360;--ac2:#2a2316;--bd:#273247;--dg:#ee7b70;--ok:#4cc38a;--sh:none;--hd:linear-gradient(135deg,#0a0f1a,#16233a)}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e1420;--card:#171f2e;--tx:#e8edf5;--mu:#93a0b5;--pr:#7fb0ee;--ac:#e2b360;--ac2:#2a2316;--bd:#273247;--dg:#ee7b70;--ok:#4cc38a;--sh:none;--hd:linear-gradient(135deg,#0a0f1a,#16233a)}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Cairo,Tahoma,"Segoe UI",Arial,sans-serif;line-height:1.6}
+header{background:var(--hd);color:#fff;padding:22px 16px 70px}
+.w{max-width:1120px;margin:0 auto;padding:0 16px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:46px;height:46px;border-radius:12px;background:var(--ac);display:grid;place-items:center;font-size:24px}
+.brand h1{margin:0;font-size:22px;font-weight:800}.brand p{margin:0;font-size:13px;opacity:.75}
+.btn{padding:10px 18px;border:0;border-radius:10px;background:var(--ac);color:#14213d;font:inherit;font-weight:700;cursor:pointer;font-size:14px}
+.btn:hover{filter:brightness(1.07)}
+.btn.o{background:transparent;color:var(--pr);border:1px solid var(--bd);font-weight:600}
+.btn.d{background:transparent;color:var(--dg);border:1px solid var(--bd);font-weight:600}
+.btn.p{background:var(--pr);color:#fff}@media (prefers-color-scheme:dark){.btn.p{color:#0e1420}}
+.btn.sm{padding:6px 12px;font-size:12px}
+main{margin-top:-48px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px}
+.st{background:var(--card);border-radius:14px;padding:14px 16px;box-shadow:var(--sh);border:1px solid var(--bd);display:flex;align-items:center;gap:12px}
+.st i{font-style:normal;width:42px;height:42px;border-radius:11px;background:var(--ac2);display:grid;place-items:center;font-size:20px}
+.st b{display:block;font-size:22px;line-height:1.2}.st span{font-size:12px;color:var(--mu)}
+.pane{background:var(--card);border-radius:14px;padding:16px;box-shadow:var(--sh);border:1px solid var(--bd);margin-bottom:16px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+label{font-size:12px;color:var(--mu);display:block;margin-bottom:4px;font-weight:600}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit;font-size:14px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--ac);box-shadow:0 0 0 3px var(--ac2)}
+.sr{position:relative}.sr span{position:absolute;inset-inline-start:12px;top:32px;opacity:.5}.sr input{padding-inline-start:36px}
+.hint{font-size:12px;color:var(--ac);margin-top:8px;min-height:18px;font-weight:600}
+.bar{display:flex;justify-content:space-between;align-items:center;margin:4px 0 12px;font-size:14px;color:var(--mu)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.it{background:var(--card);border:1px solid var(--bd);border-radius:14px;box-shadow:var(--sh);overflow:hidden;display:flex;flex-direction:column;transition:transform .15s}
+.it:hover{transform:translateY(-2px)}
+.ih{padding:14px 16px;display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--bd)}
+.ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:23px;flex:none}
+.ih h3{margin:0;font-size:16px;font-weight:700}.ih small{color:var(--mu);font-size:13px}
+.bd{padding:14px 16px;flex:1}
+.pr{font-size:20px;font-weight:800;color:var(--pr);margin-bottom:8px}.pr small{font-size:12px;font-weight:400;color:var(--mu)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.chip{font-size:12px;padding:2px 10px;border-radius:20px;background:var(--bg);border:1px solid var(--bd);color:var(--mu);font-weight:600}
+.chip.s{background:var(--ac2);color:var(--ac);border-color:transparent}.chip.g2{color:var(--ok)}
+.kv{display:flex;justify-content:space-between;font-size:13px;padding:5px 0;border-bottom:1px dashed var(--bd)}
+.kv span{color:var(--mu)}.kv b{font-weight:600}
+.nt{font-size:13px;color:var(--mu);margin-top:8px}
+.ft{padding:10px 16px;display:flex;gap:8px;border-top:1px solid var(--bd)}
+.empty{grid-column:1/-1;text-align:center;color:var(--mu);padding:50px 10px;background:var(--card);border-radius:14px;border:1px dashed var(--bd)}
+.empty div{font-size:40px}
+.ov{position:fixed;inset:0;background:rgba(10,15,26,.55);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:20px 12px;z-index:50}
+.ov.on{display:flex}
+.md{background:var(--card);border-radius:16px;width:100%;max-width:640px;margin:auto;overflow:hidden}
+.mh{background:var(--hd);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
+.mh h2{margin:0;font-size:17px}.mh button{background:none;border:0;color:#fff;font-size:22px;cursor:pointer}
+.mb{padding:18px}.mf{padding:14px 18px;border-top:1px solid var(--bd);display:flex;gap:8px;justify-content:flex-end}
+.cu{display:flex;gap:6px;margin-bottom:8px}
+.sec{font-weight:700;font-size:14px;margin:16px 0 8px;color:var(--pr)}
+footer{text-align:center;padding:26px 0 34px;color:var(--mu);font-size:14px}
+footer b{color:var(--ac);font-weight:700}
+.badge{display:inline-block;margin-top:8px;font-size:11px;padding:2px 10px;border-radius:20px;background:var(--bd)}
+</style>
+</head>
+<body>
+<header><div class="w"><div class="top">
+<div class="brand"><div class="logo">🏢</div><div><h1>مدير العقارات</h1><p>نظام تنظيم وأرشفة المباني والشقق والأراضي</p></div></div>
+<button class="btn" id="addBtn" type="button" onclick="openM()">＋ إضافة عقار</button>
+</div></div></header>
+
+<main class="w">
+<div class="stats">
+<div class="st"><i>📦</i><div><b id="s1">0</b><span>إجمالي العقارات</span></div></div>
+<div class="st"><i>🏷️</i><div><b id="s2">0</b><span>للبيع</span></div></div>
+<div class="st"><i>🔑</i><div><b id="s3">0</b><span>للإيجار</span></div></div>
+<div class="st"><i>📐</i><div><b id="s4">0</b><span>متوسط المساحة م²</span></div></div>
+</div>
+
+<div class="pane">
+<div class="g">
+<div class="sr" style="grid-column:span 2"><label>بحث شامل</label><span>🔍</span><input id="q" placeholder="اسم، موقع، أي صفة، ملاحظات..." oninput="render()"></div>
+<div><label>النوع</label><select id="fType" onchange="render()"><option value="">الكل</option><option>شقة</option><option>مبنى</option><option>أرض</option><option>فيلا</option><option>محل</option><option>مكتب</option></select></div>
+<div><label>الحالة</label><select id="fSt" onchange="render()"><option value="">الكل</option><option>للبيع</option><option>للإيجار</option><option>مباع</option><option>مؤجر</option></select></div>
+<div><label>المساحة م² (±20)</label><input id="fArea" type="number" min="0" placeholder="مثال: 150" oninput="render()"></div>
+<div><label>أقصى سعر</label><input id="fPrice" type="number" min="0" oninput="render()"></div>
+</div>
+<div class="hint" id="rng"></div>
+</div>
+
+<div class="bar"><span id="cnt"></span><button class="btn o sm" type="button" onclick="clr()">مسح الفلاتر</button></div>
+<div class="cards" id="list"></div>
+
+<footer>
+<div>تصميم المهندس <b>محمود سلامة</b></div>
+<div style="margin-top:10px"><button class="btn o sm" type="button" onclick="share()">📋 نسخ رابط الموقع</button></div>
+<span class="badge" id="mode"></span>
+</footer>
+</main>
+
+<div class="ov" id="ov" onclick="if(event.target===this)closeM()"><div class="md">
+<div class="mh"><h2 id="mt">إضافة عقار جديد</h2><button type="button" onclick="closeM()">✕</button></div>
+<div class="mb">
+<div class="g">
+<div><label>النوع</label><select id="type"><option>شقة</option><option>مبنى</option><option>أرض</option><option>فيلا</option><option>محل</option><option>مكتب</option></select></div>
+<div><label>الحالة</label><select id="status"><option>للبيع</option><option>للإيجار</option><option>مباع</option><option>مؤجر</option></select></div>
+<div style="grid-column:1/-1"><label>الاسم / العنوان المختصر *</label><input id="name" placeholder="مثال: شقة التجمع الخامس"></div>
+<div style="grid-column:1/-1"><label>الموقع</label><input id="loc" placeholder="المدينة - الحي"></div>
+<div><label>المساحة (م²)</label><input id="area" type="number" min="0"></div>
+<div><label>السعر</label><input id="price" type="number" min="0"></div>
+</div>
+<div class="sec">صفات إضافية</div>
+<div id="custom"></div>
+<button class="btn o sm" type="button" onclick="addCu()">＋ إضافة صفة (الدور، الغرف، التشطيب...)</button>
+<div class="sec">ملاحظات</div>
+<textarea id="notes" rows="2"></textarea>
+</div>
+<div class="mf"><button class="btn o" type="button" onclick="closeM()">إلغاء</button><button class="btn p" type="button" id="sv" onclick="save()">حفظ العقار</button></div>
+</div></div>
+
+<script>
+var items=[],editId=null,col=null,canEdit=true,LS="re_items_v1";
+var IC={"شقة":["🏠","#e3f0ff"],"مبنى":["🏢","#ece6ff"],"أرض":["🌴","#e2f5e9"],"فيلا":["🏡","#fff0dc"],"محل":["🛍️","#ffe6ea"],"مكتب":["💼","#e6f2f4"]};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function $(i){return document.getElementById(i)}
+function fmt(n){return Number(n).toLocaleString("ar-EG")}
+function addCu(k,v){var d=document.createElement("div");d.className="cu";d.innerHTML='<input placeholder="اسم الصفة" class="ck"><input placeholder="القيمة" class="cv"><button class="btn d sm" type="button">✕</button>';d.querySelector(".ck").value=k||"";d.querySelector(".cv").value=v||"";d.querySelector("button").onclick=function(){d.remove()};$("custom").appendChild(d)}
+function lsLoad(){try{items=JSON.parse(localStorage.getItem(LS)||"[]")}catch(e){items=[]}}
+function lsSave(){try{localStorage.setItem(LS,JSON.stringify(items))}catch(e){}}
+function openM(){$("ov").classList.add("on");if(!editId&&!$("custom").children.length)addCu()}
+function closeM(){$("ov").classList.remove("on");resetF()}
+function resetF(){editId=null;["name","loc","area","price","notes"].forEach(function(i){$(i).value=""});$("custom").innerHTML="";$("mt").textContent="إضافة عقار جديد";$("sv").textContent="حفظ العقار"}
+async function save(){
+ var name=$("name").value.trim();if(!name){alert("اكتب اسم العقار");return}
+ var attrs=[];document.querySelectorAll(".cu").forEach(function(r){var k=r.querySelector(".ck").value.trim(),v=r.querySelector(".cv").value.trim();if(k)attrs.push({k:k,v:v})});
+ var id=editId||("p"+Date.now());
+ var o={id:id,type:$("type").value,name:name,loc:$("loc").value.trim(),area:parseFloat($("area").value)||0,price:parseFloat($("price").value)||0,status:$("status").value,attrs:attrs,notes:$("notes").value.trim(),ts:Date.now()};
+ try{
+  if(col){await col.doc(id).set(o)}else{var i=items.findIndex(function(x){return x.id===id});if(i>=0)items[i]=o;else items.push(o);lsSave();render()}
+ }catch(e){alert("تعذر الحفظ (قد لا تملك صلاحية التعديل)");return}
+ closeM();
+}
+function edit(id){var o=items.find(function(x){return x.id===id});if(!o)return;resetF();editId=id;$("type").value=o.type;$("name").value=o.name;$("loc").value=o.loc||"";$("area").value=o.area||"";$("price").value=o.price||"";$("status").value=o.status;$("notes").value=o.notes||"";(o.attrs||[]).forEach(function(a){addCu(a.k,a.v)});$("mt").textContent="تعديل العقار";$("sv").textContent="حفظ التعديل";openM()}
+async function del(id){if(!confirm("حذف هذا العقار؟"))return;try{if(col){await col.doc(id).delete()}else{items=items.filter(function(x){return x.id!==id});lsSave();render()}}catch(e){alert("تعذر الحذف")}}
+function clr(){["q","fType","fSt","fArea","fPrice"].forEach(function(i){$(i).value=""});render()}
+function render(){
+ var q=$("q").value.trim().toLowerCase(),t=$("fType").value,s=$("fSt").value,a=parseFloat($("fArea").value),p=parseFloat($("fPrice").value);
+ $("rng").textContent=isNaN(a)?"":"📐 يعرض المساحات من "+fmt(Math.max(0,a-20))+" إلى "+fmt(a+20)+" م²";
+ $("s1").textContent=fmt(items.length);
+ $("s2").textContent=fmt(items.filter(function(o){return o.status==="للبيع"}).length);
+ $("s3").textContent=fmt(items.filter(function(o){return o.status==="للإيجار"}).length);
+ var ar=items.filter(function(o){return o.area>0});$("s4").textContent=ar.length?fmt(Math.round(ar.reduce(function(x,o){return x+o.area},0)/ar.length)):"٠";
+ var r=items.filter(function(o){
+  if(t&&o.type!==t)return false;if(s&&o.status!==s)return false;
+  if(!isNaN(a)&&(o.area<a-20||o.area>a+20))return false;
+  if(!isNaN(p)&&o.price>p)return false;
+  if(q){var h=[o.name,o.loc,o.notes,o.type,o.status].concat((o.attrs||[]).map(function(x){return x.k+" "+x.v})).join(" ").toLowerCase();
+   return q.split(/\s+/).every(function(w){return h.indexOf(w)>=0})}
+  return true}).sort(function(x,y){return(y.ts||0)-(x.ts||0)});
+ $("cnt").textContent="النتائج: "+fmt(r.length)+" من "+fmt(items.length);
+ $("list").innerHTML=r.length?r.map(function(o){
+  var ic=IC[o.type]||["🏠","#eee"],sc=(o.status==="للبيع"||o.status==="للإيجار")?"g2":"";
+  return '<div class="it"><div class="ih"><div class="ic" style="background:'+ic[1]+'">'+ic[0]+'</div><div><h3>'+esc(o.name)+'</h3><small>'+(o.loc?'📍 '+esc(o.loc):esc(o.type))+'</small></div></div>'
+  +'<div class="bd">'+(o.price?'<div class="pr">'+fmt(o.price)+' <small>جنيه</small></div>':'')
+  +'<div class="chips"><span class="chip s">'+esc(o.type)+'</span><span class="chip '+sc+'">'+esc(o.status)+'</span></div>'
+  +(o.area?'<div class="kv"><span>المساحة</span><b>'+fmt(o.area)+' م²</b></div>':'')
+  +(o.attrs||[]).map(function(x){return '<div class="kv"><span>'+esc(x.k)+'</span><b>'+esc(x.v)+'</b></div>'}).join("")
+  +(o.notes?'<div class="nt">📝 '+esc(o.notes)+'</div>':'')+'</div>'
+  +(canEdit?'<div class="ft"><button class="btn o sm" type="button" onclick="edit(\''+esc(o.id)+'\')">✏️ تعديل</button><button class="btn d sm" type="button" onclick="del(\''+esc(o.id)+'\')">🗑 حذف</button></div>':'')
+  +'</div>'}).join(""):'<div class="empty"><div>🔎</div>لا توجد عقارات مطابقة</div>';
+}
+function share(){var u=location.href;if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){alert("تم نسخ الرابط")},function(){prompt("انسخ الرابط:",u)})}else prompt("انسخ الرابط:",u)}
+(async function init(){
+ lsLoad();render();
+ try{
+  var db=await claude.use("db"),user=await claude.use("user");
+  if(db){
+   if(user){try{canEdit=await user.canEdit()}catch(e){canEdit=false}}
+   col=db.collection("properties");
+   $("mode").textContent=canEdit?"☁️ البيانات محفوظة أونلاين":"عرض فقط";
+   if(!canEdit)$("addBtn").style.display="none";
+   col.onSnapshot(function(sn){items=sn.docs.map(function(d){return d.data()});render()},function(){col=null;canEdit=true;lsLoad();render()});
+   return}
+ }catch(e){}
+ $("mode").textContent="البيانات محفوظة على هذا المتصفح";
+})();
+</script>
+</body>
+</html>
